@@ -110,3 +110,5 @@ extension ActivityRouter: APIRouter {
       })
   }
 ```
+
+- [利用 Protocol Extension 減少重覆的 Code　大大增強 Code 的維護性](https://www.appcoda.com.tw/protocol-extension/)
