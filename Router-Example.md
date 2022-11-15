@@ -95,3 +95,18 @@ extension ActivityRouter: APIRouter {
   }
 }
 ```
+
+### How to use
+```swift
+  private func fetchData(completion: @escaping (Set<String>) -> Void) {
+    let parameters = getParameters()
+    let url = ActivityRouter.meDailyReadings(parameters: parameters).url
+    cancellable = loader(url)
+      .dispatchOnMainQueue()
+      .sink(receiveCompletion: { _ in
+      }, receiveValue: { value in
+        let completedSet = Set(value.filter(\.completed).map(\.id))
+        completion(completedSet)
+      })
+  }
+```
